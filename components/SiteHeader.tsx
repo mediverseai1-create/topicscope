@@ -3,14 +3,14 @@ import Link from "next/link";
 import { useState } from "react";
 
 const nav = [["Discover","/discover"],["Track","/track"],["Write","/write"],["Monitor","/monitor"]] as const;
-const resources = [["Blog","/resources"],["Guides","/resources#guides"],["About","/about"],["Contact","/contact"]] as const;
+const resources = [["Blog","/resources"],["Use cases","/use-cases"],["Walkthroughs","/walkthroughs"],["Support","/support"],["Integrations","/integrations"]] as const;
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [res, setRes] = useState(false);
   return (
     <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+      <div className="wrap">
         <div className="flex h-[82px] items-center justify-between border-b border-ink">
           <div className="flex items-center gap-8">
             <Link href="/" className="text-2xl font-bold tracking-tight">topicscope</Link>

@@ -31,7 +31,7 @@ const call = async (path, user, body, headers = {}) => {
 
 const marker = `smoke ${randomBytes(4).toString("hex")}`;
 try {
-  for (const p of ["/", "/pricing", "/discover", "/track", "/write", "/monitor", "/about", "/contact", "/resources", "/resources/write-for-ai-mentions", "/legal/privacy", "/legal/terms", "/login", "/signup", "/forgot-password"]) {
+  for (const p of ["/", "/pricing", "/discover", "/track", "/write", "/monitor", "/about", "/contact", "/resources", "/resources/write-for-ai-mentions", "/legal/privacy", "/legal/terms", "/integrations", "/support", "/careers", "/walkthroughs", "/use-cases", "/use-cases/saas", "/login", "/signup", "/forgot-password"]) {
     const r = await call(p); check(`page ${p}`, r.status === 200, r.status);
   }
   const anonApp = await call("/app"); check("signed-out /app redirects to login", anonApp.status === 307 && anonApp.location?.includes("/login"), anonApp.status);
@@ -60,6 +60,8 @@ try {
   check("Write (Gemini)", w.status === 200 && w.json.draft?.body?.length > 500, w.json.error);
   const sv = await a.sb.from("drafts").update({ body: "edited" }).eq("id", w.json.draft?.id).select();
   check("edit draft", sv.data?.[0]?.body === "edited", sv.error?.message);
+  const bo = await call("/api/boost", a, { draftId: w.json.draft?.id, body: "short text" });
+  check("Boost coverage (Gemini)", bo.status === 200 && bo.json.draft?.body?.length > 100, bo.json.error);
   const pg = await a.sb.from("monitored_pages").insert({ user_id: a.id, url: "https://example.com/launch", target_query: "launch plan" }).select().single();
   const ev = await a.sb.from("page_events").insert({ user_id: a.id, page_id: pg.data?.id, kind: "check", position: 7, mentioned: true });
   check("Monitor add page and log check", !pg.error && !ev.error, pg.error?.message ?? ev.error?.message);
@@ -67,7 +69,7 @@ try {
   const leak = await b.sb.from("drafts").select("*");
   check("other user sees none of my drafts", !leak.error && leak.data.length === 0, leak.error?.message);
   const used = await a.sb.from("profiles").select("credits_used").eq("id", a.id).single();
-  check("credits charged (1+1+5)", used.data?.credits_used === 7, used.data?.credits_used);
+  check("credits charged (1+1+5+2)", used.data?.credits_used === 9, used.data?.credits_used);
   await admin.from("profiles").update({ credits_used: 20 }).eq("id", a.id);
   check("credit limit enforced", (await call("/api/discover", a, { seed: "crm tools" })).status === 402);
 

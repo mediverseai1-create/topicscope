@@ -32,10 +32,10 @@ export default function AuthForm({ mode }: { mode: "login"|"signup"|"forgot"|"re
     } catch (e: any) { setErr(e.message ?? "Something went wrong"); } finally { setBusy(false); }
   }
   return (
-    <div className="mx-auto max-w-md px-5 py-24">
-      <Link href="/" className="text-2xl font-bold">topicscope</Link>
-      <h1 className="h-display mt-10 text-3xl">{titles[mode]}</h1>
-      <form onSubmit={submit} className="mt-8 space-y-4">
+    <div className="mx-auto max-w-md px-5 py-24 text-center">
+      <Link href="/" className="text-4xl font-bold tracking-tighter">topicscope</Link>
+      <h1 className="h-display mt-10 text-xl">{titles[mode]}</h1>
+      <form onSubmit={submit} className="mt-8 space-y-4 text-left">
         {mode === "signup" && <input className="field" placeholder="Full name" value={name} onChange={e => setName(e.target.value)} required />}
         {mode !== "reset" && <input className="field" type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />}
         {mode !== "forgot" && <input className="field" type="password" minLength={8} placeholder="Password (8+ characters)" value={password} onChange={e => setPassword(e.target.value)} required />}
