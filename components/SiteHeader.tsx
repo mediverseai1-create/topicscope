@@ -1,0 +1,46 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+
+const nav = [["Discover","/discover"],["Track","/track"],["Write","/write"],["Monitor","/monitor"]] as const;
+const resources = [["Blog","/resources"],["Guides","/resources#guides"],["About","/about"],["Contact","/contact"]] as const;
+
+export default function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const [res, setRes] = useState(false);
+  return (
+    <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="flex h-[82px] items-center justify-between border-b border-ink">
+          <div className="flex items-center gap-8">
+            <Link href="/" className="text-2xl font-bold tracking-tight">topicscope</Link>
+            <nav className="hidden items-center gap-5 xl:gap-7 lg:flex">
+              {nav.map(([l,h]) => <Link key={h} href={h} className="font-medium hover:underline underline-offset-4">{l}</Link>)}
+              <span className="text-line">|</span>
+              <Link href="/pricing" className="font-medium hover:underline underline-offset-4">Pricing</Link>
+              <div className="relative" onMouseEnter={() => setRes(true)} onMouseLeave={() => setRes(false)}>
+                <button className="flex items-center gap-1 font-medium" aria-haspopup="true" aria-expanded={res}>Resources <span className="text-xs">⌄</span></button>
+                {res && (
+                  <div className="absolute left-0 top-full w-48 border border-ink bg-paper py-2 shadow-lg">
+                    {resources.map(([l,h]) => <Link key={l} href={h} className="block px-4 py-2 hover:bg-ink hover:text-white">{l}</Link>)}
+                  </div>
+                )}
+              </div>
+            </nav>
+          </div>
+          <div className="hidden items-center gap-4 lg:flex">
+            <Link href="/login" className="btn btn-light">Sign in</Link>
+            <Link href="/signup" className="btn btn-dark">Start for free</Link>
+          </div>
+          <button className="lg:hidden border border-ink px-3 py-2 text-sm font-bold" onClick={() => setOpen(!open)} aria-label="Menu">{open ? "CLOSE" : "MENU"}</button>
+        </div>
+        {open && (
+          <div className="flex flex-col gap-1 border-b border-ink py-4 lg:hidden">
+            {[...nav, ["Pricing","/pricing"], ...resources].map(([l,h]) => <Link key={l} href={h} onClick={() => setOpen(false)} className="py-2 font-medium">{l}</Link>)}
+            <div className="mt-3 flex gap-3"><Link href="/login" className="btn btn-light flex-1">Sign in</Link><Link href="/signup" className="btn btn-dark flex-1">Start for free</Link></div>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
