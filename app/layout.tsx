@@ -6,8 +6,8 @@ const jb = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jb", weight: [
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
-  title: { default: "TopicScope — write what Google ranks and AI mentions", template: "%s · TopicScope" },
-  description: "TopicScope covers the whole content lifecycle: discover buyer questions, track AI and search visibility, write the page, and monitor results.",
+  title: { default: "TopicScope: AI-native search and answer visibility for B2B teams", template: "%s · TopicScope" },
+  description: "AI that analyzes buyer demand, predicts priority, detects competitor mentions and automates content for B2B teams.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

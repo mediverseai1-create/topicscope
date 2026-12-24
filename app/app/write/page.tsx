@@ -18,7 +18,7 @@ function Inner() {
   const cov = active ? coverage(active.body ?? "", active.brief) : null;
   return (<div>
     <h1 className="h-display text-3xl">Write</h1>
-    <form onSubmit={gen} className="mt-6 flex max-w-2xl gap-3"><input className="field" placeholder="Target query" value={q} onChange={e => setQ(e.target.value)} required /><button className="btn btn-dark" disabled={busy}>{busy ? "Drafting…" : "Generate"}</button></form>
+    <form onSubmit={gen} className="mt-6 flex max-w-2xl gap-3"><input className="field" placeholder="Target query" value={q} onChange={e => setQ(e.target.value)} required /><button className="btn btn-dark" disabled={busy}>{busy ? "Drafting" : "Generate"}</button></form>
     <div className="mt-3 grid max-w-2xl gap-3 sm:grid-cols-[1fr_2fr]"><input className="field" placeholder="Tone (optional)" value={tone} onChange={e => setTone(e.target.value)} /><input className="field" placeholder="Direction for the draft (optional)" value={direction} onChange={e => setDirection(e.target.value)} /></div>
     <p className="mt-2 text-xs text-mute">Brief + draft costs 5 credits. Boost costs 2. Review facts before publishing.</p>
     {err && <p className="mt-4 border border-red-600 bg-red-50 p-3 text-sm text-red-700">{err}</p>}

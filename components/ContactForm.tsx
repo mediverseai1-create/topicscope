@@ -1,12 +1,10 @@
 "use client";
 import { useState } from "react";
 import { post } from "@/lib/api";
-export default function ContactForm() {
-  const [f, setF] = useState({ name: "", email: "", message: "" }); const [s, setS] = useState<"idle"|"ok"|string>("idle");
-  async function go(e: React.FormEvent) { e.preventDefault(); try { await post("/api/contact", f); setS("ok"); } catch (e: any) { setS(e.message); } }
-  if (s === "ok") return <p className="card p-6">Thanks. Your message has been received.</p>;
-  return (<form onSubmit={go} className="space-y-4"><input className="field" placeholder="Name" value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
-    <input className="field" type="email" placeholder="Email" required value={f.email} onChange={e => setF({ ...f, email: e.target.value })} />
-    <textarea className="field h-40" placeholder="How can we help?" required value={f.message} onChange={e => setF({ ...f, message: e.target.value })} />
-    {s !== "idle" && <p className="text-sm text-red-700">{s}</p>}<button className="btn btn-dark">Send message</button></form>);
+export default function ContactForm({ email }: { email: string }) {
+  const [message, setMessage] = useState(""); const [state, setState] = useState(""); const [busy, setBusy] = useState(false);
+  async function go(e: React.FormEvent) { e.preventDefault(); setBusy(true); try { await post("/api/contact", { email, message }); setState("ok"); } catch (e) { setState(e instanceof Error ? e.message : "Could not send."); } setBusy(false); }
+  if (state === "ok") return <p className="card p-6">Your message has been received.</p>;
+  return <form onSubmit={go} className="space-y-4"><textarea className="field h-40" aria-label="Message" placeholder="Describe the question or issue" required minLength={5} value={message} onChange={e => setMessage(e.target.value)} />
+    {state && <p className="text-sm text-red-700">{state}</p>}<button className="btn btn-dark" disabled={busy}>{busy ? "Sending" : "Send message"}</button></form>;
 }

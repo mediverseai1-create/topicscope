@@ -31,7 +31,7 @@ const call = async (path, user, body, headers = {}) => {
 
 const marker = `smoke ${randomBytes(4).toString("hex")}`;
 try {
-  for (const p of ["/", "/pricing", "/discover", "/track", "/write", "/monitor", "/about", "/contact", "/resources", "/resources/write-for-ai-mentions", "/legal/privacy", "/legal/terms", "/integrations", "/support", "/careers", "/walkthroughs", "/use-cases", "/use-cases/saas", "/login", "/signup", "/forgot-password"]) {
+  for (const p of ["/", "/pricing", "/discover", "/track", "/write", "/monitor", "/about", "/resources", "/resources/write-for-ai-mentions", "/legal/privacy", "/legal/terms", "/integrations", "/support", "/walkthroughs", "/use-cases", "/use-cases/saas", "/login", "/signup", "/forgot-password"]) {
     const r = await call(p); check(`page ${p}`, r.status === 200, r.status);
   }
   const anonApp = await call("/app"); check("signed-out /app redirects to login", anonApp.status === 307 && anonApp.location?.includes("/login"), anonApp.status);

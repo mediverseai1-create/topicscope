@@ -21,7 +21,7 @@ export function WriteArt() {
     <div className="mock p-4"><div className="flex justify-between"><span className="text-[10px] font-bold uppercase text-mute">Coverage grade</span><span className="flex h-9 w-9 items-center justify-center rounded-full bg-green-600 text-sm font-bold text-white">A</span></div>
       <div className="mt-1 text-sm font-bold">Choosing a help desk for a five-person team</div>
       {[90,70,95,60,80,50,85].map((w,i) => <div key={i} className={`mt-2 h-2 rounded ${i===3?"bg-accent":"bg-[#dde3f2]"}`} style={{width:`${w}%`}} />)}</div>
-    <div className="space-y-2 text-xs"><div className="font-bold uppercase text-mute">Terms to use</div>{["shared inbox","response time","ticket routing","onboarding"].map(t => <div key={t} className="mock p-2">✓ {t}</div>)}<div className="mock p-2 font-semibold text-accent">+ Boost coverage</div></div>
+    <div className="space-y-2 text-xs"><div className="font-bold uppercase text-mute">Terms to use</div>{["shared inbox","response time","ticket routing","onboarding"].map(t => <div key={t} className="mock p-2">{t}</div>)}<div className="mock p-2 font-semibold text-accent">+ Boost coverage</div></div>
   </div><Label /></div>);
 }
 export function MonitorArt() {

@@ -16,7 +16,7 @@ export default function Discover() {
   const rows: Q[] = (active?.results?.queries ?? []).filter((q: Q) => filter === "all" || q.intent === filter);
   return (<div>
     <h1 className="h-display text-3xl">Discover</h1>
-    <form onSubmit={run} className="mt-6 flex max-w-2xl gap-3"><input className="field" placeholder="Seed topic, e.g. project management software" value={seed} onChange={e => setSeed(e.target.value)} required /><button className="btn btn-dark" disabled={busy}>{busy ? "Working…" : "Run"}</button></form>
+    <form onSubmit={run} className="mt-6 flex max-w-2xl gap-3"><input className="field" placeholder="Seed topic, e.g. project management software" value={seed} onChange={e => setSeed(e.target.value)} required /><button className="btn btn-dark" disabled={busy}>{busy ? "Working" : "Run"}</button></form>
     <p className="mt-2 text-xs text-mute">Each run costs 1 credit. Priorities are AI estimates, not search-engine volume.</p>
     {err && <p className="mt-4 border border-red-600 bg-red-50 p-3 text-sm text-red-700">{err}</p>}{note && <p className="mt-4 text-sm">{note}</p>}
     <div className="mt-8 grid gap-6 lg:grid-cols-[240px_1fr]">

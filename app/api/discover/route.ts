@@ -6,7 +6,7 @@ import { requireUserWithCredits } from "@/lib/credits";
 const Body = z.object({ seed: z.string().trim().min(2).max(200) });
 export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => ({})));
-  if (!parsed.success) return NextResponse.json({ error: "Enter a topic (2–200 characters)." }, { status: 400 });
+  if (!parsed.success) return NextResponse.json({ error: "Enter a topic (2 to 200 characters)." }, { status: 400 });
   const ctx = await requireUserWithCredits(1);
   if ("error" in ctx) return NextResponse.json({ error: ctx.error }, { status: ctx.status });
   try {

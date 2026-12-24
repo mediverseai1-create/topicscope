@@ -18,7 +18,7 @@ export default function Track() {
   async function add(e: React.FormEvent) { e.preventDefault(); const { data: { user } } = await sb.auth.getUser(); await sb.from("tracked_prompts").insert({ user_id: user!.id, prompt: text }); setText(""); load(); }
   async function run(id: string) { setBusyId(id); setErr(""); try { await post("/api/track", { promptId: id }); await load(); } catch (e: any) { setErr(e.message); } finally { setBusyId(""); } }
   async function del(id: string) { await sb.from("tracked_prompts").delete().eq("id", id); load(); }
-  const rate = (list: any[]) => list.length ? `${Math.round(100 * list.filter(c => c.brand_mentioned).length / list.length)}%` : "–";
+  const rate = (list: any[]) => list.length ? `${Math.round(100 * list.filter(c => c.brand_mentioned).length / list.length)}%` : "n/a";
   return (<div>
     <h1 className="h-display text-3xl">Track</h1>
     <form onSubmit={add} className="mt-6 flex max-w-2xl gap-3"><input className="field" placeholder="A prompt your buyers type" value={text} onChange={e => setText(e.target.value)} required /><button className="btn btn-dark">Add</button></form>
@@ -28,10 +28,10 @@ export default function Track() {
       <button className="btn btn-light !py-2" disabled={!all.length} onClick={() => download("mentions.csv", toCsv(all.map(c => ({ prompt: prompts.find(p => p.id === c.prompt_id)?.prompt, date: c.created_at, mentioned: c.brand_mentioned, competitors: (c.competitors_mentioned ?? []).join("; ") }))))}>Export CSV</button></div>
     <div className="mt-6 space-y-3">{prompts.length === 0 && <p className="text-mute">No prompts yet.</p>}{prompts.map(p => { const c = checks[p.id]; return (
       <div key={p.id} className="card p-4"><div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-bold">{p.prompt}</div><div className="text-xs text-mute">Mention rate {rate(all.filter(x => x.prompt_id === p.id))}</div></div>
-        <div className="flex gap-3 text-sm"><button className="btn btn-light !py-2" onClick={() => run(p.id)} disabled={busyId === p.id}>{busyId === p.id ? "Checking…" : c ? "Re-run" : "Run check"}</button><button className="underline" onClick={() => del(p.id)}>Delete</button></div></div>
+        <div className="flex gap-3 text-sm"><button className="btn btn-light !py-2" onClick={() => run(p.id)} disabled={busyId === p.id}>{busyId === p.id ? "Checking" : c ? "Re-run" : "Run check"}</button><button className="underline" onClick={() => del(p.id)}>Delete</button></div></div>
         {c && <div className="mt-3 text-sm"><span className={`px-2 py-1 font-bold ${c.brand_mentioned ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>{c.brand_mentioned ? "Mentioned" : "Not mentioned"}</span>
           {c.competitors_mentioned?.length > 0 && <span className="ml-3">Competitors named: {c.competitors_mentioned.join(", ")}</span>}
           <details className="mt-2"><summary className="cursor-pointer text-mute">Answer ({new Date(c.created_at).toLocaleString()})</summary><p className="mt-2 whitespace-pre-wrap">{c.answer}</p></details>
-          {!c.brand_mentioned && <Link className="mt-2 inline-block underline" href={`/app/write?q=${encodeURIComponent(p.prompt)}`}>Write a page for this gap →</Link>}</div>}
+          {!c.brand_mentioned && <Link className="mt-2 inline-block underline" href={`/app/write?q=${encodeURIComponent(p.prompt)}`}>Write a page for this gap</Link>}</div>}
       </div>); })}</div></div>);
 }

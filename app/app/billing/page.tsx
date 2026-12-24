@@ -1,12 +1,16 @@
+import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { plans, planById } from "@/lib/plans";
 export const metadata = { title: "Billing" };
-export default async function Billing() {
+export default async function Billing({ searchParams }: { searchParams: Promise<{ plan?: string }> }) {
+  const wanted = (await searchParams).plan;
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
   const { data: p } = await sb.from("profiles").select("*").eq("id", user!.id).single();
   const { data: pays } = await sb.from("payment_events").select("*").order("created_at", { ascending: false });
   const cur = planById(p?.plan ?? "free");
+  const target = plans.find(x => x.id === wanted && x.link && x.id !== cur.id);
+  if (target) redirect(`${target.link}?prefilled_email=${encodeURIComponent(user!.email ?? "")}`);
   return (<div>
     <h1 className="h-display text-3xl">Billing</h1>
     <div className="card mt-6 max-w-xl p-6"><div className="text-sm text-mute">Current plan</div><div className="text-3xl font-bold">{cur.name}</div>
