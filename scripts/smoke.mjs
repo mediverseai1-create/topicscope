@@ -77,6 +77,8 @@ try {
   const act = await call("/api/admin/activate", null, { email: a.email, plan: "essentials" }, { "x-admin-secret": SECRET });
   const plan = await a.sb.from("profiles").select("plan").eq("id", a.id).single();
   check("admin activation upgrades plan", act.status === 200 && plan.data?.plan === "essentials", act.json.error);
+  const out = await fetch(BASE + "/auth/signout", { method: "POST", redirect: "manual", headers: { cookie: a.cookie() } });
+  check("sign out redirects home and clears session", out.status === 303 && !/localhost/.test(BASE.includes("localhost") ? "" : out.headers.get("location") ?? "") && /auth-token[^;]*=;/.test(out.headers.get("set-cookie") ?? ""), `${out.status} ${out.headers.get("location")}`);
   const c = await call("/api/contact", null, { name: marker, email: "smoke@example.com", message: "automated smoke test" });
   check("contact form saves", c.status === 200, c.json.error);
 } catch (e) { check("unexpected error", false, e.message); }
